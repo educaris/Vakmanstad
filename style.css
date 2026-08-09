@@ -1,0 +1,203 @@
+:root {
+  --bg: #f4f1ea;
+  --panel: #ffffff;
+  --ink: #2b2620;
+  --ink-soft: #6b6459;
+  --accent: #c0392b;
+  --accent-soft: #e8d6c3;
+  --border: #ddd4c4;
+  --header-bg: #2b2620;
+  --header-ink: #f4f1ea;
+  --bonus-bg: #fff6df;
+  --total-bg: #eef3ea;
+  --winner-bg: #fff3c4;
+  --radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.app-header {
+  background: var(--header-bg);
+  color: var(--header-ink);
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.player-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.player-controls input {
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius);
+  border: none;
+  font-size: 1rem;
+  min-width: 180px;
+}
+
+button {
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+  border: none;
+  background: var(--accent);
+  color: white;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: filter 0.15s ease;
+}
+
+button:hover {
+  filter: brightness(1.1);
+}
+
+button.secondary {
+  background: transparent;
+  border: 1px solid var(--header-ink);
+  color: var(--header-ink);
+}
+
+button.remove-player {
+  background: transparent;
+  color: var(--accent);
+  border: none;
+  font-size: 1.1rem;
+  padding: 0 0.25rem;
+  cursor: pointer;
+}
+
+main {
+  padding: 1.5rem;
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--ink-soft);
+  padding: 3rem 1rem;
+  font-size: 1.1rem;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  background: var(--panel);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 480px;
+}
+
+th, td {
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.category-col {
+  text-align: left;
+  min-width: 170px;
+  position: sticky;
+  left: 0;
+  background: var(--panel);
+  z-index: 1;
+}
+
+thead th {
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+
+thead th.category-col {
+  background: var(--accent-soft);
+}
+
+tbody tr:hover td:not(.category-col) {
+  background: rgba(192, 57, 43, 0.05);
+}
+
+.section-label td {
+  background: #f0ece1;
+  font-weight: 700;
+  text-align: left;
+  color: var(--ink-soft);
+}
+
+.bonus-row td {
+  background: var(--bonus-bg);
+  font-style: italic;
+}
+
+.score-input {
+  width: 60px;
+  padding: 0.35rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+.score-input:focus {
+  outline: 2px solid var(--accent);
+  border-color: var(--accent);
+}
+
+.readonly-cell {
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+tfoot td {
+  font-weight: 700;
+  background: var(--total-bg);
+  border-top: 2px solid var(--border);
+}
+
+tfoot tr.grand-total td {
+  font-size: 1.05rem;
+}
+
+th.player-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+}
+
+td.winner, th.player-col.winner {
+  background: var(--winner-bg) !important;
+}
+
+@media (max-width: 640px) {
+  .app-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .player-controls input {
+    min-width: 0;
+    flex: 1;
+  }
+}
