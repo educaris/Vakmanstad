@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zoutwind personagemaker</title>
-<meta name="claude:search" content="Nederlandstalige personagemaker voor rollenspel en verhalen op Veshkar, een originele zoutwoestijnplaneet. Kies afkomst, beroep, uiterlijk, eigenschappen, talenten en geheimen, of laat het lot kiezen, met een live getekend portret. Pruimkleurige lucht en roze duinen. Ook wel: character creator, character generator, RPG character sheet.">
+<meta name="claude:search" content="Nederlandstalige personagemaker voor rollenspel en verhalen op Veshkar, een originele zoutwoestijnplaneet. Volgt de 2d20-regels: archetype, vaardigheden, focussen, drijfveren met stellingen, talenten en middelen, met regelcontrole, dobbelsteenroller en live getekend portret. Pruimkleurige lucht en roze duinen. Ook wel: character creator, character generator, RPG character sheet.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Grenze+Gotisch:wght@600&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
   <h1>Zoutwind</h1>
-  <p>Maak een personage voor de zoutwoestijn van Veshkar.</p>
+  <p>Woestijnpersonages volgens de 2d20-regels. Onofficieel.</p>
   <nav aria-label="Acties">
     <button id="random" class="main">Laat het lot kiezen</button>
     <button id="undo">Ongedaan maken</button>
@@ -26,7 +26,8 @@
       <h2 id="outName"></h2>
       <p id="outSub"></p>
       <p id="outStory"></p>
-      <p id="outGear"></p>
+      <dl id="sheet"></dl>
+      <div id="check"></div>
       <div class="row">
         <button id="copyText">Kopieer als tekst</button>
         <button id="copyCode">Kopieer code</button>
@@ -54,12 +55,53 @@
       <legend>Afkomst</legend>
       <label class="lock"><input type="checkbox" id="lock-origin"> Vasthouden</label>
       <div id="origins" class="tiles"></div>
+      <label for="faction" class="gap">Eigen huis of factie (vervangt de naam hierboven)<input id="faction" data-k="faction" maxlength="60"></label>
     </fieldset>
 
     <fieldset>
-      <legend>Beroep</legend>
+      <legend>Archetype</legend>
       <label class="lock"><input type="checkbox" id="lock-role"> Vasthouden</label>
       <div id="roles" class="tiles"></div>
+      <div id="custom" class="grid gap">
+        <label for="roleName">Naam van je archetype<input id="roleName" data-k="roleName" maxlength="60"></label>
+        <label for="pri">Primaire vaardigheid<select id="pri"></select></label>
+        <label for="sec">Secundaire vaardigheid<select id="sec"></select></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Vaardigheden</legend>
+      <label class="lock"><input type="checkbox" id="lock-skills"> Vasthouden</label>
+      <p id="points" class="hint"></p>
+      <div id="skills"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Focussen</legend>
+      <label class="lock"><input type="checkbox" id="lock-focuses"> Vasthouden</label>
+      <p class="hint">Kies er vier. Meestal hoort er één bij je primaire en één bij je secundaire vaardigheid.</p>
+      <div id="focuses" class="stack"></div>
+      <div id="ideas"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Drijfveren</legend>
+      <label class="lock"><input type="checkbox" id="lock-drives"> Vasthouden</label>
+      <p class="hint">Verdeel 8, 7, 6, 5 en 4. Kies je een waarde die al bezet is, dan ruilen ze. De hoogste drie krijgen een stelling.</p>
+      <div id="drives"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Talenten</legend>
+      <p class="hint">Kies er drie uit je regelboek en noteer de naam, eventueel met bladzijde.</p>
+      <div id="talents" class="stack"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Middelen</legend>
+      <label class="lock"><input type="checkbox" id="lock-assets"> Vasthouden</label>
+      <p class="hint">Drie bezittingen, contacten of andere middelen. Controleer de keuzeregels in je regelboek.</p>
+      <div id="assets" class="stack"></div>
     </fieldset>
 
     <fieldset>
@@ -69,31 +111,33 @@
     </fieldset>
 
     <fieldset>
-      <legend>Eigenschappen</legend>
-      <label class="lock"><input type="checkbox" id="lock-attrs"> Vasthouden</label>
-      <p id="points"></p>
-      <div id="attrs"></div>
-    </fieldset>
-
-    <fieldset>
-      <legend>Talenten</legend>
-      <label class="lock"><input type="checkbox" id="lock-talents"> Vasthouden</label>
-      <p id="talentCount"></p>
-      <div id="talents" class="tiles"></div>
-    </fieldset>
-
-    <fieldset>
       <legend>Verhaal</legend>
       <label class="lock"><input type="checkbox" id="lock-story"> Vasthouden</label>
       <div class="stack">
+        <label for="rep">Reputatie (trait)<input id="rep" data-k="rep" maxlength="100"></label>
         <label for="trait">Karakter<input id="trait" data-k="trait" maxlength="200"></label>
-        <label for="drive">Drijfveer<input id="drive" data-k="drive" maxlength="200"></label>
+        <label for="drive">Ambitie<input id="drive" data-k="drive" maxlength="200"></label>
         <label for="secret">Geheim<input id="secret" data-k="secret" maxlength="200"></label>
         <label for="notes">Eigen notities<textarea id="notes" data-k="notes" rows="4" maxlength="4000"></textarea></label>
       </div>
     </fieldset>
   </form>
 </main>
+
+<section id="table">
+  <h2>Test werpen</h2>
+  <div class="grid">
+    <label for="tSkill">Vaardigheid<select id="tSkill"></select></label>
+    <label for="tDrive">Drijfveer<select id="tDrive"></select></label>
+    <label for="tDiff">Moeilijkheid<select id="tDiff"><option>0<option>1<option selected>2<option>3<option>4<option>5</select></label>
+    <label for="tDice">Dobbelstenen<select id="tDice"><option value="2">2d20<option value="3">3d20 (1 Momentum)<option value="4">4d20 (3 Momentum)<option value="5">5d20 (6 Momentum)</select></label>
+  </div>
+  <label class="tick" for="tFocus"><input type="checkbox" id="tFocus"> Een focus is van toepassing</label>
+  <label class="tick" for="tDet"><input type="checkbox" id="tDet"> 1 Determination: één dobbelsteen is automatisch een 1</label>
+  <p id="target"></p>
+  <button id="roll" class="main">Werp</button>
+  <div id="result" role="status"></div>
+</section>
 
 <section id="shelf">
   <h2>Jouw personages</h2>
@@ -108,6 +152,8 @@
   <p id="dlgMsg" role="alert"></p>
   <div class="row"><button id="doImport" class="main">Toevoegen</button><button id="closeDlg">Sluiten</button></div>
 </dialog>
+
+<footer>Onofficieel hulpmiddel, niet verbonden aan de uitgever van een 2d20-spel. Namen en wereld van Veshkar zijn eigen werk. Je hebt je eigen regelboek nodig voor talenten en middelen.</footer>
 
 <script src="data.js"></script>
 <script src="portrait.js"></script>
