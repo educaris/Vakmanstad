@@ -1,0 +1,15 @@
+[Event "Capablanca met wit"]
+
+{Openingen in de stijl van Capablanca met wit. Let op: de zetten en partijverwijzingen zijn uit het geheugen samengesteld en nog niet met een partijendatabase vergeleken.}
+1. e4 {Speelde hij vaker dan 1.d4.} e5 (1... e6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Nd7 5. Nf3 Ngf6 6. Nxf6+ Nxf6 7. Ne5 {Capablanca-Blanco, Havana 1913.}) 2. Nf3 Nc6 3. Bb5 (3. Nc3 {Vierpaardenspel, een van zijn meest gespeelde openingen met wit.} Nf6 4. Bb5 Bb4 5. O-O O-O 6. d3 d6 7. Bg5 Bxc3 8. bxc3) 3... a6
+(3... Nf6 4. O-O Be7 5. Nc3 d6 6. Bxc6+ bxc6 7. d4 exd4 8. Nxd4 Bd7 9. Bg5 O-O 10. Re1 {Capablanca-Bernstein, San Sebastian 1911.})
+4. Ba4 Nf6 5. O-O Be7 6. Re1 b5 7. Bb3 O-O 8. c3 d5 9. exd5 Nxd5 10. Nxe5 Nxe5 11. Rxe5 Nf6 12. Re1 Bd6 13. h3 Ng4 14. Qf3 {Capablanca-Marshall, New York 1918: wit neemt het offer aan en verdedigt.} *
+
+[Event "Capablanca met wit, 1.d4"]
+[Orientation "white"]
+
+1. d4 {Zijn tweede wapen, met vooral het geweigerde damegambiet.} d5
+(1... Nf6 2. c4 e6 (2... g6 3. Nc3 Bg7 4. e4) 3. Nc3 (3. Nf3 b6 4. g3 Bb7 5. Bg2) 3... Bb4 4. Qc2 {De klassieke variant: geen dubbelpion op c3.})
+(1... e6 2. Nf3 f5 3. c4 Nf6 4. Bg5 Be7 5. Nc3 O-O 6. e3 b6 7. Bd3 Bb7 8. O-O Qe8 9. Qe2 Ne4 10. Bxe7 Nxc3 11. bxc3 {Capablanca-Tartakower, New York 1924, beroemd om het toreneindspel.})
+2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 (4... Nbd7 5. Nf3 Bb4 6. cxd5 exd5 7. Qa4 {Capablanca-Spielmann, New York 1927 (andere zetvolgorde).} c5 8. dxc5 Bxc3+ 9. bxc3)
+5. e3 O-O 6. Nf3 Nbd7 7. Rc1 c6 8. Bd3 dxc4 9. Bxc4 Nd5 10. Bxe7 Qxe7 11. O-O Nxc3 12. Rxc3 *
