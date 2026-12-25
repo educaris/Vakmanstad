@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Schaakrepertoire</title>
+<meta name="claude:search" content="Schaakrepertoire: een app om een openingsrepertoire op te bouwen en te oefenen. Je speelt zetten op een schaakbord, bouwt varianten met notities, importeert en exporteert PGN en overhoort jezelf met gespreide herhaling. Chess opening repertoire builder and trainer, in Dutch, with a wooden board on a rosewood and white page.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Schaakrepertoire</h1>
+    <div class="pick" id="pick" hidden>
+      <select id="rep" aria-label="Repertoire"></select>
+      <button id="bNew">Nieuw</button>
+      <button id="bManage">Beheer</button>
+    </div>
+    <nav role="tablist" id="tabs" hidden>
+      <button role="tab" id="tBuild" aria-controls="build">Opbouwen</button>
+      <button role="tab" id="tDrill" aria-controls="drill">Oefenen <span id="due" hidden></span></button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="left" aria-label="Schaakbord">
+    <h2 id="name">Beginstelling</h2>
+    <div id="board"></div>
+    <div class="nav" id="nav">
+      <button id="nStart" aria-label="Naar het begin">⏮</button>
+      <button id="nBack" aria-label="Zet terug">◀</button>
+      <button id="nFwd" aria-label="Zet vooruit">▶</button>
+      <button id="nEnd" aria-label="Naar het einde">⏭</button>
+      <button id="nFlip">Draai</button>
+      <button id="nUndo">Herstel</button>
+    </div>
+  </section>
+
+  <section class="right">
+    <p id="load" role="status">Je repertoires worden geladen…</p>
+
+    <div id="empty" hidden>
+      <h2>Begin met je eerste repertoire</h2>
+      <p>Speel zetten op het bord en ze komen in je repertoire. Leg per stelling vast wat jij speelt en waarom, en overhoor jezelf daarna.</p>
+      <div class="start">
+        <button data-new="w"><i class="ico" data-p="wk"></i>Ik speel met wit</button>
+        <button data-new="b"><i class="ico" data-p="bk"></i>Ik speel met zwart</button>
+      </div>
+      <p><button class="link" id="bSample">Bekijk een voorbeeld (Italiaans, wit)</button></p>
+    </div>
+
+    <div id="build" role="tabpanel" aria-labelledby="tBuild" hidden>
+      <p id="hint"></p>
+      <div id="next"></div>
+      <form id="typed" class="row"><input id="san" aria-label="Zet typen" placeholder="Of typ een zet, zoals Pf3" autocomplete="off" autocapitalize="off" spellcheck="false"><button>Speel</button></form>
+      <p id="sanErr" class="err" role="alert"></p>
+      <div id="edit">
+        <div class="nags" id="nags" role="group" aria-label="Waardering van de zet"></div>
+        <label for="note" id="noteL">Notitie</label>
+        <textarea id="note" rows="2" placeholder="Wat is het idee? Waar moet je op letten?"></textarea>
+        <div class="row" id="acts">
+          <button id="aMain">Maak hoofdkeuze</button>
+          <button id="aDel" class="bad">Verwijder zet</button>
+          <button id="aDrill">Oefen vanaf hier</button>
+          <a id="aLi" target="_blank" rel="noopener">Analyseer op Lichess</a>
+        </div>
+      </div>
+      <h3>Varianten</h3>
+      <p id="gaps"></p>
+      <div id="tree"></div>
+    </div>
+
+    <div id="drill" role="tabpanel" aria-labelledby="tDrill" hidden></div>
+    <p id="save" role="status"></p>
+  </section>
+</main>
+
+<dialog id="dNew" aria-labelledby="dNewH">
+  <form method="dialog" id="fNew">
+    <h2 id="dNewH">Nieuw repertoire</h2>
+    <label for="newName">Naam</label>
+    <input id="newName" maxlength="60" autocomplete="off">
+    <fieldset><legend>Jouw kleur</legend>
+      <label><input type="radio" name="col" value="w" id="colW" checked> Wit</label>
+      <label><input type="radio" name="col" value="b" id="colB"> Zwart</label>
+    </fieldset>
+    <div class="row"><button class="main" value="ok">Maak aan</button><button type="button" data-close>Annuleer</button></div>
+  </form>
+</dialog>
+
+<dialog id="dMan" aria-labelledby="dManH">
+  <h2 id="dManH">Beheer</h2>
+  <label for="manName">Naam</label>
+  <input id="manName" maxlength="60" autocomplete="off">
+  <label for="nota">Notatie</label>
+  <select id="nota"><option value="nl">Nederlands (K D T L P)</option><option value="en">Engels (K Q R B N)</option></select>
+  <h3>PGN toevoegen</h3>
+  <p>Plak een of meer partijen of een Lichess-studie. Varianten en notities worden samengevoegd met dit repertoire.</p>
+  <textarea id="pgnIn" rows="4" aria-label="PGN om toe te voegen" placeholder="1. e4 e5 (1... c5 2. Nf3) 2. Nf3 …"></textarea>
+  <div class="row"><button id="bImp" class="main">Voeg toe</button><label class="file">Kies bestand<input type="file" id="pgnFile" accept=".pgn,.txt"></label></div>
+  <p id="impMsg" role="status"></p>
+  <h3>PGN kopiëren</h3>
+  <textarea id="pgnOut" rows="4" readonly aria-label="PGN van dit repertoire"></textarea>
+  <div class="row"><button id="bCopy">Kopieer</button></div>
+  <h3>Verwijderen</h3>
+  <div class="row"><button id="bDel" class="bad">Verwijder repertoire</button><button data-close class="end">Klaar</button></div>
+</dialog>
+
+<script src="vendor/chess.js"></script>
+<script src="pieces.js"></script>
+<script src="openings.js"></script>
+<script src="core.js"></script>
+<script src="store.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
