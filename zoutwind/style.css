@@ -1,3 +1,25 @@
+/*
+Zoutwind, personagemaker voor 2d20-rollenspel
+Copyright (C) 2026 sleepruim
+SPDX-License-Identifier: GPL-3.0-or-later
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+*/
+@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(fonts/alegreya-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:500;font-display:swap;src:url(fonts/alegreya-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(fonts/alegreya-sans-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Grenze Gotisch";font-weight:600;font-display:swap;src:url(fonts/grenze-gotisch-latin-600-normal.woff2) format("woff2")}
 :root{color-scheme:light dark;
   --bg:light-dark(#f7dfe0,#241022);--ink:light-dark(#34132d,#fbe9ea);--soft:light-dark(#6f4562,#d3aebf);
   --field:light-dark(#fff6f5,#381b35);--line:light-dark(#b98a9f,#7a5070);
@@ -104,5 +126,6 @@ dt{font-weight:700;color:#9be6df}dd{margin:0}
 .dice .hit{background:#7ddad2;color:#10292b;border-color:#7ddad2}
 .dice .crit{background:#fff;color:#4a1b40;border-color:#fff}
 .dice .bad{background:#e5718c;color:#2b0f2c;border-color:#e5718c}
+footer a{color:inherit}
 footer{padding-block:20px;color:var(--soft)}
 @media(max-width:480px){.drive{grid-template-columns:1fr}}
