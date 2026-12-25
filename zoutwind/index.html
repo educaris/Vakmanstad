@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zoutwind personagemaker</title>
+<meta name="claude:search" content="Nederlandstalige personagemaker voor rollenspel en verhalen op Veshkar, een originele zoutwoestijnplaneet. Kies afkomst, beroep, uiterlijk, eigenschappen, talenten en geheimen, of laat het lot kiezen, met een live getekend portret. Pruimkleurige lucht en roze duinen. Ook wel: character creator, character generator, RPG character sheet.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Grenze+Gotisch:wght@600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Zoutwind</h1>
+  <p>Maak een personage voor de zoutwoestijn van Veshkar.</p>
+  <nav aria-label="Acties">
+    <button id="random" class="main">Laat het lot kiezen</button>
+    <button id="undo">Ongedaan maken</button>
+    <button id="new">Nieuw</button>
+  </nav>
+</header>
+
+<main>
+  <section id="poster" aria-label="Portret en samenvatting">
+    <div id="portrait"></div>
+    <div id="card">
+      <h2 id="outName"></h2>
+      <p id="outSub"></p>
+      <p id="outStory"></p>
+      <p id="outGear"></p>
+      <div class="row">
+        <button id="copyText">Kopieer als tekst</button>
+        <button id="copyCode">Kopieer code</button>
+        <button id="import">Code inlezen</button>
+      </div>
+      <p id="status" role="status"></p>
+    </div>
+  </section>
+
+  <form id="form" autocomplete="off">
+    <fieldset>
+      <legend>Wie</legend>
+      <label class="lock"><input type="checkbox" id="lock-who"> Vasthouden</label>
+      <div class="grid">
+        <label for="name">Naam
+          <span class="join"><input id="name" data-k="name" maxlength="50"><button type="button" id="newName">Andere</button></span>
+        </label>
+        <label for="pron">Voornaamwoorden<input id="pron" data-k="pron" maxlength="30" list="prons"></label>
+        <label for="age">Leeftijd<input id="age" data-k="age" type="number" min="18" max="120"></label>
+      </div>
+      <datalist id="prons"><option>die/hun<option>zij/haar<option>hij/hem</datalist>
+    </fieldset>
+
+    <fieldset>
+      <legend>Afkomst</legend>
+      <label class="lock"><input type="checkbox" id="lock-origin"> Vasthouden</label>
+      <div id="origins" class="tiles"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Beroep</legend>
+      <label class="lock"><input type="checkbox" id="lock-role"> Vasthouden</label>
+      <div id="roles" class="tiles"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Uiterlijk</legend>
+      <label class="lock"><input type="checkbox" id="lock-look"> Vasthouden</label>
+      <div id="looks"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Eigenschappen</legend>
+      <label class="lock"><input type="checkbox" id="lock-attrs"> Vasthouden</label>
+      <p id="points"></p>
+      <div id="attrs"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Talenten</legend>
+      <label class="lock"><input type="checkbox" id="lock-talents"> Vasthouden</label>
+      <p id="talentCount"></p>
+      <div id="talents" class="tiles"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Verhaal</legend>
+      <label class="lock"><input type="checkbox" id="lock-story"> Vasthouden</label>
+      <div class="stack">
+        <label for="trait">Karakter<input id="trait" data-k="trait" maxlength="200"></label>
+        <label for="drive">Drijfveer<input id="drive" data-k="drive" maxlength="200"></label>
+        <label for="secret">Geheim<input id="secret" data-k="secret" maxlength="200"></label>
+        <label for="notes">Eigen notities<textarea id="notes" data-k="notes" rows="4" maxlength="4000"></textarea></label>
+      </div>
+    </fieldset>
+  </form>
+</main>
+
+<section id="shelf">
+  <h2>Jouw personages</h2>
+  <p>Alles wordt vanzelf bewaard in deze browser. Gebruik ‘Kopieer code’ voor een reservekopie.</p>
+  <div id="list"></div>
+  <div class="row"><button id="dup">Dupliceer huidig personage</button><button id="del">Verwijder huidig personage</button></div>
+</section>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <h2 id="dlgTitle">Code inlezen</h2>
+  <label for="code">Plak hier de code van een personage<textarea id="code" rows="7"></textarea></label>
+  <p id="dlgMsg" role="alert"></p>
+  <div class="row"><button id="doImport" class="main">Toevoegen</button><button id="closeDlg">Sluiten</button></div>
+</dialog>
+
+<script src="data.js"></script>
+<script src="portrait.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
